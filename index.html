@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>brusgaa — Roblox animator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700&family=Unbounded:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#e9eef1; --ink:#11161d; --panel:#ffffff; --line:#c9d2d9; --muted:#56626f;
+  --accent:#11161d;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Onest",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* top bar */
+header{position:sticky;top:0;z-index:10;background:rgba(233,238,241,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{font-family:"Unbounded",sans-serif;font-weight:700;font-size:17px}
+nav{display:flex;align-items:center;gap:22px;font-size:15px;font-weight:500}
+nav a{color:var(--muted);padding:6px 0;border-bottom:2px solid transparent}
+nav a:hover,nav a.active{color:var(--ink);border-bottom-color:var(--accent)}
+.lang{display:flex;border:1px solid var(--ink);border-radius:6px;overflow:hidden}
+.lang button{border:0;background:none;font:700 12px "Onest",sans-serif;padding:6px 10px;cursor:pointer;color:var(--ink)}
+.lang button.on{background:var(--ink);color:#fff}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center;padding:72px 0 80px}
+h1{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(44px,7vw,88px);line-height:1;letter-spacing:-.03em}
+.role{font-family:"Unbounded",sans-serif;font-weight:500;font-size:clamp(16px,2vw,21px);margin:18px 0 14px}
+.lead{color:var(--muted);font-size:18px;max-width:460px;margin-bottom:30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:14px 24px;border-radius:6px;font-weight:700;font-size:15px;border:2px solid var(--ink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.btn.main{background:var(--accent);color:#fff;border-color:var(--ink)}
+.btn.main:hover{box-shadow:4px 4px 0 #8a96a3}
+
+/* hero video */
+.player{background:var(--panel);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.vid{position:relative;aspect-ratio:16/9;display:grid;place-items:center;color:#8896a8;font-weight:700;text-align:center;padding:16px;
+  background:repeating-linear-gradient(135deg,#1c2431 0 14px,#212b3a 14px 28px)}
+.vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+
+/* sections */
+section{padding:80px 0;border-top:1px solid var(--line)}
+h2{font-family:"Unbounded",sans-serif;font-weight:700;font-size:clamp(24px,3.4vw,36px);letter-spacing:-.02em;margin-bottom:10px}
+.sub{color:var(--muted);margin-bottom:34px;max-width:540px}
+.works{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.work{background:var(--panel);border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.work .shot{aspect-ratio:16/9;background:repeating-linear-gradient(135deg,#1c2431 0 14px,#212b3a 14px 28px);display:grid;place-items:center;color:#8896a8;font-weight:700}
+.shot video,.shot iframe,.shot img{width:100%;height:100%;object-fit:cover;border:0}
+.work .body{padding:16px 20px 20px;border-top:2px solid var(--ink)}
+.work h3{font-size:18px}
+.work p{color:var(--muted);font-size:15px;margin:2px 0 10px}
+.tag{display:inline-block;font-size:13px;font-weight:700;background:var(--bg);border-radius:4px;padding:3px 10px}
+
+.proj{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+.proj:first-of-type{border-top:1px solid var(--line)}
+.proj b{font-size:18px}.proj span{display:block;color:var(--muted);font-size:15px}
+
+.about{display:grid;grid-template-columns:1.2fr 1fr;gap:48px;align-items:start}
+.about p{color:var(--muted);font-size:17px;margin-bottom:14px;max-width:520px}
+.skill{display:flex;justify-content:space-between;gap:12px;padding:16px 20px;background:var(--panel);border:2px solid var(--ink);border-radius:8px;margin-bottom:12px;font-weight:500}
+.skill b{font-family:"Unbounded",sans-serif;font-size:15px}
+
+.contacts{display:flex;gap:12px;flex-wrap:wrap}
+footer{padding:36px 0 56px;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+
+@media (max-width:860px){
+  .hero,.about{grid-template-columns:1fr}
+  .hero{padding-top:44px;gap:36px}
+  .works{grid-template-columns:1fr}
+  nav a{display:none}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#home">brusgaa</a>
+    <nav>
+      <a href="#works" data-i18n="n_works">Работы</a>
+      <a href="#projects" data-i18n="n_projects">Проекты</a>
+      <a href="#about" data-i18n="n_about">Обо мне</a>
+      <a href="#contacts" data-i18n="n_contacts">Контакты</a>
+      <div class="lang"><button data-l="ru" class="on">RU</button><button data-l="en">EN</button></div>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<div class="hero" id="home">
+  <div>
+    <h1>brusgaa</h1>
+    <p class="role" data-i18n="role">Анимации для Roblox-игр</p>
+    <p class="lead" data-i18n="lead">Полтора года в Blender и Eclipse Animator (Roblox Studio). Делаю плавные, живые анимации на стандартном риге R6.</p>
+    <div class="btns">
+      <a class="btn main" href="#works" data-i18n="b_works">Смотреть работы</a>
+      <a class="btn" href="#contacts" data-i18n="b_contact">Заказать анимацию</a>
+    </div>
+  </div>
+
+  <div class="player">
+    <div class="vid">
+      <span data-i18n="hero_ph">Здесь будет твоё видео</span>
+      <!-- Положи видео в папку media под именем hero.mp4. Пока файла нет, видна заглушка. -->
+      <video src="media/hero.mp4" autoplay loop muted playsinline controls onerror="this.remove()"></video>
+    </div>
+  </div>
+</div>
+
+<section id="works">
+  <h2 data-i18n="works_t">Работы</h2>
+  <p class="sub" data-i18n="works_s">Анимации для Roblox: бой, походки, эмоции и катсцены.</p>
+  <div class="works">
+    <!-- Копируй блок .work для каждой анимации. Вместо <small> вставь <video src="media/файл.mp4" controls muted loop playsinline></video> -->
+    <article class="work">
+      <div class="shot"><span>Walk cycle</span></div>
+      <div class="body"><h3>Walk cycle</h3><p data-i18n="c1">Походка с лёгким покачиванием корпуса.</p><span class="tag">Eclipse Animator · R6</span></div>
+    </article>
+    <article class="work">
+      <div class="shot"><span>Sword combo</span></div>
+      <div class="body"><h3>Sword combo</h3><p data-i18n="c2">Три удара подряд с инерцией и отдачей.</p><span class="tag">Blender · R6</span></div>
+    </article>
+    <article class="work">
+      <div class="shot"><span>Idle</span></div>
+      <div class="body"><h3>Idle</h3><p data-i18n="c3">Спокойная стойка, которая не выглядит застывшей.</p><span class="tag">Eclipse Animator · R6</span></div>
+    </article>
+    <article class="work">
+      <div class="shot"><span>Emote</span></div>
+      <div class="body"><h3>Emote</h3><p data-i18n="c4">Короткая эмоция для магазина эмоций в игре.</p><span class="tag">Blender · R6</span></div>
+    </article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2 data-i18n="proj_t">Проекты</h2>
+  <p class="sub" data-i18n="proj_s">Игры и команды, для которых я делал анимации.</p>
+  <div>
+    <div class="proj"><div><b>Название игры 1</b><span data-i18n="p1">Боевые анимации и эмоции</span></div><a class="btn" href="#" target="_blank" rel="noopener">Roblox</a></div>
+    <div class="proj"><div><b>Название игры 2</b><span data-i18n="p2">Катсцены и походки</span></div><a class="btn" href="#" target="_blank" rel="noopener">Roblox</a></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 data-i18n="about_t">Обо мне</h2>
+  <div class="about">
+    <div>
+      <p data-i18n="a1">Я анимирую для Roblox и стараюсь, чтобы движение выглядело живым даже на простом риге R6.</p>
+      <p data-i18n="a2">Беру заказы: от одной анимации до полного набора для игры. Пришли описание, и я отвечу со сроками и ценой.</p>
+    </div>
+    <div>
+      <div class="skill"><span>Blender, Eclipse Animator (Roblox Studio)</span><b data-i18n="s1">1,5 года</b></div>
+      <div class="skill"><span data-i18n="s3t">Риг</span><b>R6</b></div>
+    </div>
+  </div>
+</section>
+
+<section id="contacts">
+  <h2 data-i18n="cont_t">Контакты</h2>
+  <p class="sub" data-i18n="cont_s">Напиши, если нужна анимация для твоей игры.</p>
+  <div class="contacts">
+    <a class="btn main" href="https://discord.com/users/ТВОЙ_ID" target="_blank" rel="noopener">Discord</a>
+    <a class="btn" href="https://t.me/ТВОЙ_НИК" target="_blank" rel="noopener">Telegram</a>
+    <a class="btn" href="https://www.roblox.com/users/ТВОЙ_ID/profile" target="_blank" rel="noopener">Roblox</a>
+    <a class="btn" href="https://www.youtube.com/@ТВОЙ_КАНАЛ" target="_blank" rel="noopener">YouTube</a>
+  </div>
+</section>
+
+</main>
+<footer><div class="wrap">© <span id="y"></span> brusgaa</div></footer>
+
+<script>
+const T={
+ru:{n_works:"Работы",n_projects:"Проекты",n_about:"Обо мне",n_contacts:"Контакты",
+role:"Анимации для Roblox-игр",
+lead:"Полтора года в Blender и Eclipse Animator (Roblox Studio). Делаю плавные, живые анимации на стандартном риге R6.",
+b_works:"Смотреть работы",b_contact:"Заказать анимацию",
+works_t:"Работы",works_s:"Анимации для Roblox: бой, походки, эмоции и катсцены.",
+c1:"Походка с лёгким покачиванием корпуса.",c2:"Три удара подряд с инерцией и отдачей.",c3:"Спокойная стойка, которая не выглядит застывшей.",c4:"Короткая эмоция для магазина эмоций в игре.",
+proj_t:"Проекты",proj_s:"Игры и команды, для которых я делал анимации.",p1:"Боевые анимации и эмоции",p2:"Катсцены и походки",
+about_t:"Обо мне",a1:"Я анимирую для Roblox и стараюсь, чтобы движение выглядело живым даже на простом риге R6.",
+a2:"Беру заказы: от одной анимации до полного набора для игры. Пришли описание, и я отвечу со сроками и ценой.",
+s1:"1,5 года",s3t:"Риг",cont_t:"Контакты",cont_s:"Напиши, если нужна анимация для твоей игры.",hero_ph:"Здесь будет твоё видео"},
+en:{n_works:"Work",n_projects:"Projects",n_about:"About",n_contacts:"Contact",
+role:"Animations for Roblox games",
+lead:"A year and a half in Blender and Eclipse Animator (Roblox Studio). I make smooth, lively animations on the standard R6 rig.",
+b_works:"See my work",b_contact:"Order an animation",
+works_t:"Work",works_s:"Roblox animations: combat, walks, emotes and cutscenes.",
+c1:"A walk with a light sway of the torso.",c2:"Three hits in a row with weight and recoil.",c3:"A calm stance that doesn't look frozen.",c4:"A short emote for an in-game emote shop.",
+proj_t:"Projects",proj_s:"Games and teams I've made animations for.",p1:"Combat animations and emotes",p2:"Cutscenes and walks",
+about_t:"About me",a1:"I animate for Roblox and aim for movement that feels alive even on the simple R6 rig.",
+a2:"I take commissions, from a single animation to a full set for your game. Send a description and I'll reply with a timeline and price.",
+s1:"1.5 years",s3t:"Rig",cont_t:"Contact",cont_s:"Message me if your game needs animation.",hero_ph:"Your video goes here"}
+};
+let lang="ru";
+function setLang(l){
+  lang=l;document.documentElement.lang=l;
+  document.querySelectorAll("[data-i18n]").forEach(e=>{const v=T[l][e.dataset.i18n];if(v)e.textContent=v});
+  document.querySelectorAll(".lang button").forEach(b=>b.classList.toggle("on",b.dataset.l===l));
+  try{localStorage.setItem("lang",l)}catch(e){}
+}
+document.querySelectorAll(".lang button").forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+let saved="ru";try{saved=localStorage.getItem("lang")||"ru"}catch(e){}
+setLang(saved);
+document.getElementById("y").textContent=new Date().getFullYear();
+
+// active link in the top bar
+const links=[...document.querySelectorAll("nav a")];
+const io=new IntersectionObserver(es=>es.forEach(en=>{
+  if(en.isIntersecting)links.forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+en.target.id));
+}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("#works,#projects,#about,#contacts").forEach(s=>io.observe(s));
+</script>
+</body>
+</html>
